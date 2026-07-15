@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generador de posts | Emilio Masajista</title>
+    <meta
+      name="description"
+      content="Generador local de posts bilingües para el blog de Emilio Masajista, con SEO, schema y estructura responsive."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Herramienta local</p>
+        <h1>Generador de posts para el blog</h1>
+        <p>
+          Creá artículos en español y portugués con la misma estructura visual
+          del sitio, metadatos SEO, JSON-LD, FAQ y fragmentos para actualizar
+          índices y sitemap.
+        </p>
+      </div>
+      <button class="primary-button" type="button" id="generateBtn">
+        Generar post
+      </button>
+    </header>
+
+    <main class="app-shell">
+      <section class="panel form-panel" aria-labelledby="form-title">
+        <div class="panel-heading">
+          <p class="eyebrow">Contenido</p>
+          <h2 id="form-title">Datos del artículo</h2>
+        </div>
+
+        <form id="postForm">
+          <div class="field-grid two">
+            <label>
+              Idioma base
+              <select id="baseLang">
+                <option value="es">Español</option>
+                <option value="pt">Portugués</option>
+              </select>
+            </label>
+            <label>
+              Fecha de publicación
+              <input id="datePublished" type="date" required />
+            </label>
+          </div>
+
+          <div class="field-grid two">
+            <label>
+              Slug español
+              <input
+                id="slugEs"
+                type="text"
+                placeholder="beneficios-masaje-relajante-chuy"
+                required
+              />
+            </label>
+            <label>
+              Slug portugués
+              <input
+                id="slugPt"
+                type="text"
+                placeholder="massagem-relaxante-chui"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="field-grid two">
+            <label>
+              Categoría ES
+              <input id="categoryEs" type="text" placeholder="Relajación" required />
+            </label>
+            <label>
+              Categoría PT
+              <input id="categoryPt" type="text" placeholder="Relaxamento" required />
+            </label>
+          </div>
+
+          <div class="language-block">
+            <h3>Versión en español</h3>
+            <label>
+              Título SEO
+              <input
+                id="titleEs"
+                type="text"
+                placeholder="Masaje relajante en Chuy: beneficios y cuándo elegirlo | Emilio Masajista"
+                required
+              />
+              <span class="hint" data-count-for="titleEs"></span>
+            </label>
+            <label>
+              Meta description
+              <textarea
+                id="descriptionEs"
+                rows="2"
+                placeholder="Conocé los beneficios del masaje relajante a domicilio en Chuy y Chuí..."
+                required
+              ></textarea>
+              <span class="hint" data-count-for="descriptionEs"></span>
+            </label>
+            <label>
+              H1 visible
+              <input
+                id="h1Es"
+                type="text"
+                placeholder="Beneficios del masaje relajante a domicilio en Chuy"
+                required
+              />
+            </label>
+            <label>
+              Bajada del artículo
+              <textarea
+                id="introEs"
+                rows="3"
+                placeholder="Una introducción breve que explique para quién es útil este post."
+                required
+              ></textarea>
+            </label>
+            <label>
+              Texto del botón WhatsApp
+              <input
+                id="whatsappEs"
+                type="text"
+                value="Hola Emilio, quiero consultar por un masaje"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="language-block">
+            <h3>Versión en portugués</h3>
+            <label>
+              Título SEO
+              <input
+                id="titlePt"
+                type="text"
+                placeholder="Massagem relaxante em Chuí: benefícios e quando escolher | Emilio Masajista"
+                required
+              />
+              <span class="hint" data-count-for="titlePt"></span>
+            </label>
+            <label>
+              Meta description
+              <textarea
+                id="descriptionPt"
+                rows="2"
+                placeholder="Conheça os benefícios da massagem relaxante a domicílio em Chuí e Chuy..."
+                required
+              ></textarea>
+              <span class="hint" data-count-for="descriptionPt"></span>
+            </label>
+            <label>
+              H1 visible
+              <input
+                id="h1Pt"
+                type="text"
+                placeholder="Benefícios da massagem relaxante a domicílio em Chuí"
+                required
+              />
+            </label>
+            <label>
+              Bajada del artículo
+              <textarea
+                id="introPt"
+                rows="3"
+                placeholder="Uma introdução breve que explique para quem este post é útil."
+                required
+              ></textarea>
+            </label>
+            <label>
+              Texto del botón WhatsApp
+              <input
+                id="whatsappPt"
+                type="text"
+                value="Ola Emilio, quero consultar sobre uma massagem"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="field-grid two">
+            <label>
+              Imagen principal
+              <input
+                id="imagePath"
+                type="text"
+                value="img/banner-640.webp"
+                required
+              />
+              <span class="hint">Ruta relativa desde la raíz del sitio.</span>
+            </label>
+            <label>
+              Imagen social absoluta
+              <input
+                id="socialImage"
+                type="text"
+                value="https://emiliomasajista.com/img/logo-400.webp"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="image-tool">
+            <div class="panel-heading compact">
+              <p class="eyebrow">Imágenes responsive</p>
+              <h3>Conversor a WebP</h3>
+            </div>
+            <div class="field-grid two">
+              <label>
+                Imagen original
+                <input id="sourceImage" type="file" accept="image/*" />
+                <span class="hint">La conversión se hace en tu navegador.</span>
+              </label>
+              <label>
+                Nombre base
+                <input
+                  id="imageBaseName"
+                  type="text"
+                  value="nuevo-post"
+                  placeholder="masaje-relajante-chuy"
+                />
+              </label>
+            </div>
+            <div class="field-grid three">
+              <label>
+                Tamaños WebP
+                <input id="imageWidths" type="text" value="480,768,1200" />
+                <span class="hint">Usá 480,768 para cards y post; 1200 para redes.</span>
+              </label>
+              <label>
+                Calidad
+                <input id="imageQuality" type="number" min="50" max="95" value="82" />
+              </label>
+              <label>
+                Carpeta destino
+                <input id="imageFolder" type="text" value="img" />
+              </label>
+            </div>
+            <div class="actions image-actions">
+              <button class="primary-button" type="button" id="convertImagesBtn">
+                Convertir a WebP
+              </button>
+              <button class="secondary-button" type="button" id="applyImageBtn">
+                Usar en el post
+              </button>
+            </div>
+            <div id="imageStatus" class="status-list"></div>
+            <div id="imagePreview" class="image-preview" hidden>
+              <img id="convertedPreview" alt="Vista previa de la imagen convertida" />
+            </div>
+            <label>
+              Srcset generado
+              <textarea id="generatedSrcset" rows="4" readonly></textarea>
+            </label>
+            <label>
+              HTML de imagen responsive
+              <textarea id="generatedImageHtml" rows="5" readonly></textarea>
+            </label>
+          </div>
+
+          <label>
+            Alt de imagen ES
+            <input
+              id="imageAltEs"
+              type="text"
+              placeholder="Masaje relajante a domicilio en Chuy"
+              required
+            />
+          </label>
+          <label>
+            Alt de imagen PT
+            <input
+              id="imageAltPt"
+              type="text"
+              placeholder="Massagem relaxante a domicílio em Chuí"
+              required
+            />
+          </label>
+
+          <label>
+            Cuerpo ES
+            <textarea
+              id="bodyEs"
+              rows="12"
+              placeholder="Usá líneas que empiezan con ## para subtítulos. Separá párrafos con una línea vacía."
+              required
+            ></textarea>
+          </label>
+
+          <label>
+            Cuerpo PT
+            <textarea
+              id="bodyPt"
+              rows="12"
+              placeholder="Use linhas que começam com ## para subtítulos. Separe parágrafos com uma linha vazia."
+              required
+            ></textarea>
+          </label>
+
+          <div class="field-grid two">
+            <label>
+              FAQ ES
+              <textarea
+                id="faqEs"
+                rows="6"
+                placeholder="Pregunta 1?&#10;Respuesta 1.&#10;&#10;Pregunta 2?&#10;Respuesta 2."
+              ></textarea>
+            </label>
+            <label>
+              FAQ PT
+              <textarea
+                id="faqPt"
+                rows="6"
+                placeholder="Pergunta 1?&#10;Resposta 1.&#10;&#10;Pergunta 2?&#10;Resposta 2."
+              ></textarea>
+            </label>
+          </div>
+        </form>
+      </section>
+
+      <aside class="panel output-panel" aria-labelledby="output-title">
+        <div class="panel-heading">
+          <p class="eyebrow">Salida</p>
+          <h2 id="output-title">Archivos generados</h2>
+        </div>
+
+        <div id="seoStatus" class="status-list"></div>
+
+        <div class="actions">
+          <button type="button" class="primary-button" data-download="es">
+            Descargar HTML ES
+          </button>
+          <button type="button" class="primary-button" data-download="pt">
+            Descargar HTML PT
+          </button>
+          <button type="button" class="secondary-button" data-copy="indexEs">
+            Copiar card ES
+          </button>
+          <button type="button" class="secondary-button" data-copy="indexPt">
+            Copiar card PT
+          </button>
+          <button type="button" class="secondary-button" data-copy="sitemap">
+            Copiar sitemap
+          </button>
+        </div>
+
+        <label>
+          Vista previa HTML ES
+          <textarea id="htmlEs" rows="10" readonly></textarea>
+        </label>
+        <label>
+          Vista previa HTML PT
+          <textarea id="htmlPt" rows="10" readonly></textarea>
+        </label>
+        <label>
+          Fragmento blog/index.html
+          <textarea id="indexEs" rows="5" readonly></textarea>
+        </label>
+        <label>
+          Fragmento pt/blog/index.html
+          <textarea id="indexPt" rows="5" readonly></textarea>
+        </label>
+        <label>
+          Fragmento sitemap.xml
+          <textarea id="sitemap" rows="7" readonly></textarea>
+        </label>
+      </aside>
+    </main>
+
+    <section class="panel help-panel">
+      <p class="eyebrow">Uso recomendado</p>
+      <ol>
+        <li>Completá todos los campos y generá el post.</li>
+        <li>Descargá los dos HTML.</li>
+        <li>
+          Mové el archivo ES a <code>blog/</code> y el PT a
+          <code>pt/blog/</code>.
+        </li>
+        <li>
+          Pegá los cards dentro de <code>.blog-card-grid</code> y el fragmento
+          del sitemap antes de <code>&lt;/urlset&gt;</code>.
+        </li>
+      </ol>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+
